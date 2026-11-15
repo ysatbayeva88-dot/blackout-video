@@ -174,12 +174,20 @@ export const waterMaterial = (opacity = 1, tint = "#bfe3f0", side: THREE.Side = 
   });
 
 /** A free-falling drop: nearly spherical, flattened underneath, gently wobbling. */
-export const Drop: React.FC<{ pos: THREE.Vector3; r: number; t: number; wobble?: number; dim?: number }> = ({ pos, r, t, wobble = 1, dim = 1 }) => {
+export const Drop: React.FC<{ pos: THREE.Vector3; r: number; t: number; wobble?: number; dim?: number; body?: number; tint?: string }> = ({
+  pos,
+  r,
+  t,
+  wobble = 1,
+  dim = 1,
+  body = 0.8,
+  tint = "#cfe8f2",
+}) => {
   const mat = useMemo(() => {
-    const m = waterMaterial(1, "#cfe8f2", THREE.FrontSide);
-    m.uniforms.body.value = 0.8;
+    const m = waterMaterial(1, tint, THREE.FrontSide);
+    m.uniforms.body.value = body;
     return m;
-  }, []);
+  }, [body, tint]);
   mat.uniforms.opacity.value = dim;
   const wb = Math.sin(t * 9) * 0.06 * wobble;
   return (
