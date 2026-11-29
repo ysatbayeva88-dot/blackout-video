@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tactical Strike</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="state-menu">
+
+  <!-- Сюда Three.js вставит <canvas> с 3D-сценой -->
+  <div id="game-container"></div>
+
+  <!-- ===================== ИНТЕРФЕЙС (HUD) ===================== -->
+  <div id="hud">
+    <!-- Прицел: 4 линии + точка. Расстояние между линиями меняется от разброса -->
+    <div id="crosshair">
+      <div class="ch ch-top"></div>
+      <div class="ch ch-bottom"></div>
+      <div class="ch ch-left"></div>
+      <div class="ch ch-right"></div>
+      <div class="ch-dot"></div>
+    </div>
+    <!-- Хитмаркер: крестик при попадании -->
+    <div id="hitmarker"></div>
+
+    <!-- Верх: счёт, волна, враги -->
+    <div id="top-bar">
+      <div class="panel"><span class="label">СЧЁТ</span><span id="score-value">0</span></div>
+      <div class="panel panel-wave"><span class="label">ВОЛНА</span><span id="wave-value">1</span></div>
+      <div class="panel"><span class="label">ВРАГИ</span><span id="enemies-value">0</span></div>
+    </div>
+
+    <!-- Низ слева: здоровье -->
+    <div id="health-box" class="panel">
+      <span class="icon">+</span>
+      <span id="hp-value">100</span>
+      <div class="bar"><div id="hp-bar"></div></div>
+    </div>
+
+    <!-- Низ справа: патроны -->
+    <div id="ammo-box" class="panel">
+      <span id="ammo-mag">30</span><span class="sep">/</span><span id="ammo-reserve">90</span>
+      <div id="reload-indicator">ПЕРЕЗАРЯДКА<div class="bar"><div id="reload-bar"></div></div></div>
+    </div>
+
+    <!-- Большая надпись по центру («ВОЛНА 2» и т.п.) -->
+    <div id="banner"><div id="banner-title"></div><div id="banner-sub"></div></div>
+
+    <!-- Всплывающие «+100» -->
+    <div id="popups"></div>
+
+    <!-- Красная вспышка при получении урона -->
+    <div id="damage-overlay"></div>
+  </div>
+
+  <!-- ===================== ЭКРАНЫ ===================== -->
+  <!-- Стартовый экран -->
+  <div id="start-screen" class="screen">
+    <div class="screen-box">
+      <h1>TACTICAL <span>STRIKE</span></h1>
+      <p class="subtitle">Удержи арену. Волны врагов становятся всё больше.</p>
+      <div class="controls">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> ходьба</div>
+        <div><kbd>Мышь</kbd> обзор</div>
+        <div><kbd>ЛКМ</kbd> стрельба</div>
+        <div><kbd>R</kbd> перезарядка</div>
+        <div><kbd>Shift</kbd> бег</div>
+        <div><kbd>Пробел</kbd> прыжок</div>
+        <div><kbd>Esc</kbd> пауза</div>
+      </div>
+      <div class="cta">Кликни, чтобы начать</div>
+      <div class="best">Рекорд: <span id="best-score">0</span></div>
+    </div>
+  </div>
+
+  <!-- Пауза (когда захват мыши снят клавишей Esc) -->
+  <div id="pause-screen" class="screen hidden">
+    <div class="screen-box">
+      <h2>ПАУЗА</h2>
+      <div class="cta">Кликни, чтобы продолжить</div>
+    </div>
+  </div>
+
+  <!-- Game Over -->
+  <div id="gameover-screen" class="screen hidden">
+    <div class="screen-box">
+      <h2 class="danger">GAME OVER</h2>
+      <div class="stats">
+        <div><span>Счёт</span><b id="go-score">0</b></div>
+        <div><span>Волна</span><b id="go-wave">1</b></div>
+        <div><span>Убийства</span><b id="go-kills">0</b></div>
+        <div><span>Точность</span><b id="go-accuracy">0%</b></div>
+      </div>
+      <div id="go-record" class="record hidden">НОВЫЙ РЕКОРД!</div>
+      <button id="restart-button">РЕСТАРТ</button>
+    </div>
+  </div>
+
+  <!-- ===================== СКРИПТЫ ===================== -->
+  <!-- Библиотека Three.js (лежит локально, интернет не нужен) -->
+  <script src="lib/three.min.js"></script>
+
+  <!-- Модули игры. Порядок важен: настройки → вспомогательные → игровые системы → main -->
+  <script src="js/config.js"></script>
+  <script src="js/textures.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/weapon.js"></script>
+  <script src="js/enemies.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
